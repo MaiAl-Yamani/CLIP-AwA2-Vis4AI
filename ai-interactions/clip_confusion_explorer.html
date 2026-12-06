@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CLIP confusion matrix on AwA2</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7f9;--fg:#1b2430;--mut:#667085;--cell:#1f4e8c;--diag:#d9dee6;--hi:#d1495b;--panel:#fff;--line:#dfe3ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a22;--fg:#e8edf4;--mut:#93a0b3;--cell:#6aa5ee;--diag:#2a3441;--hi:#ff7a8a;--panel:#1b232e;--line:#2c3644}}
+:root[data-theme="dark"]{--bg:#141a22;--fg:#e8edf4;--mut:#93a0b3;--cell:#6aa5ee;--diag:#2a3441;--hi:#ff7a8a;--panel:#1b232e;--line:#2c3644}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Source Sans 3",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font:600 22px/1.25 Georgia,serif;margin:0 0 4px}p.s{color:var(--mut);margin:0 0 16px;max-width:70ch}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+#mx{flex:1 1 520px;min-width:0}#bars{flex:1 1 300px;min-width:260px}
+.tools{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+button{font:inherit;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--cell);outline:1px solid var(--cell)}
+button:focus-visible,canvas:focus-visible{outline:2px solid var(--hi)}
+.wrap{overflow-x:auto}canvas{display:block}
+#tip{color:var(--mut);min-height:22px;margin-top:6px;font-size:14px}
+.b{display:grid;grid-template-columns:110px 1fr 34px;gap:6px;align-items:center;margin:3px 0;font-size:14px;cursor:pointer}
+.b i{display:block;height:14px;background:var(--cell);border-radius:2px}.b.on i{background:var(--hi)}
+.b span:last-child{text-align:right;font-variant-numeric:tabular-nums}h2{font:600 16px Georgia,serif;margin:0 0 8px}
+</style></head><body><main>
+<h1>Where CLIP ViT-B/16 goes wrong on 50 AwA2 classes</h1>
+<p class="s">Rows are true classes, columns are CLIP's top-1 prediction (5,000 images, 100 per class). The diagonal is grayed so errors stand out. Click a cell or a row to list that class's errors in the bar chart; hover a bar to mark its column.</p>
+<div class="row"><div id="mx" class="box"><div class="tools">
+<button id="o1" aria-pressed="true">Clustered order</button><button id="o2" aria-pressed="false">Alphabetical order</button>
+<button id="d1" aria-pressed="true">Predicted as (row)</button><button id="d2" aria-pressed="false">Mistaken for this class (column)</button></div>
+<div class="wrap"><canvas id="c" tabindex="0" aria-label="Confusion matrix, click a cell to select a class"></canvas></div><div id="tip"></div></div>
+<div id="bars" class="box"><h2 id="bt">Select a class</h2><div id="bl"></div></div></div></main>
+<script>
+const D={"names":["antelope","bat","beaver","blue whale","bobcat","buffalo","chihuahua","chimpanzee","collie","cow","dalmatian","deer","dolphin","elephant","fox","german shepherd","giant panda","giraffe","gorilla","grizzly bear","hamster","hippopotamus","horse","humpback whale","killer whale","leopard","lion","mole","moose","mouse","otter","ox","persian cat","pig","polar bear","rabbit","raccoon","rat","rhinoceros","seal","sheep","siamese cat","skunk","spider monkey","squirrel","tiger","walrus","weasel","wolf","zebra"],"cm":[[97,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,98,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0],[0,0,87,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,8,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0],[0,0,0,28,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,67,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[2,0,0,0,98,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,97,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,89,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0],[0,0,0,0,0,0,2,0,97,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0,0,87,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,98,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0],[3,0,0,0,0,1,0,0,0,0,0,94,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,97,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0],[0,0,0,0,0,0,2,0,4,0,0,0,0,0,0,90,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,92,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0],[0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,99,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,89,0,0,0,0,0,0,0,0,8,0,0,0,0,0,1,0,2,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,97,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,99,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,5,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,91,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,5,94,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,95,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,94,0,1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,2,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,94,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,4,0,83,0,0,0,0,0,0,0,5,0,0,0,0,0,0,1,0,0,2,0,0],[0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,84,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,26,0,0,0,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,50,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,93,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,97,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,97,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,97,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,4,0,15,1,0,0,0,0,0,0,73,0,0,0,1,0,0,2,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,98,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,92,0,0,0,0,0,0,6,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,99,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,99,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,96,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,92,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,0,0,0,0],[0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,1,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,5,1,0,0,0,0,0,85,0,0,0],[0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,5,0,2,3,0,0,0,0,2,3,0,0,0,0,0,5,1,1,0,0,76,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,97,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100]],"order":[18,7,43,19,34,16,40,9,31,5,28,11,0,10,49,1,32,41,25,4,44,36,47,42,35,20,29,37,27,2,30,39,46,21,38,33,14,48,15,8,6,22,3,23,24,12,26,17,13,45]};const N=50,names=D.names,cm=D.cm;let order=D.order.slice(),byRow=true,sel=null,mark=null;
+const cv=document.getElementById("c"),ctx=cv.getContext("2d"),L=96,CS=11,W=L+N*CS;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function size(){const r=devicePixelRatio||1;cv.width=(W)*r;cv.height=(W)*r;cv.style.width=W+"px";cv.style.height=W+"px";ctx.setTransform(r,0,0,r,0,0)}
+function mixc(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`}
+function draw(){ctx.clearRect(0,0,W,W);ctx.font="9px system-ui";ctx.textBaseline="middle";
+const fg=css("--fg"),cell=css("--cell"),dg=css("--diag"),hi=css("--hi");
+order.forEach((ci,r)=>{ctx.fillStyle=ci===sel?hi:fg;ctx.textAlign="right";ctx.fillText(names[ci],L-4,r*CS+CS/2);
+order.forEach((cj,c)=>{const v=cm[ci][cj];const x=L+c*CS,y=r*CS;
+if(ci===cj){ctx.fillStyle=dg}else if(v>0){ctx.fillStyle=mixc(cell,Math.min(1,.25+Math.sqrt(v)/8))}else return;ctx.fillRect(x,y,CS-1,CS-1)})});
+if(mark!==null){const c=order.indexOf(mark);ctx.strokeStyle=hi;ctx.lineWidth=1.5;ctx.strokeRect(L+c*CS-.5,-.5,CS,W)}
+if(sel!==null){const r=order.indexOf(sel);ctx.strokeStyle=hi;ctx.lineWidth=1.5;ctx.strokeRect(L-.5,r*CS-.5,N*CS,CS)}}
+function bars(){const bl=document.getElementById("bl"),bt=document.getElementById("bt");bl.innerHTML="";
+if(sel===null){bt.textContent="Select a class";return}
+const list=names.map((n,j)=>[j,byRow?cm[sel][j]:cm[j][sel]]).filter(([j,v])=>j!==sel&&v>0).sort((a,b)=>b[1]-a[1]);
+const tot=list.reduce((s,x)=>s+x[1],0);
+bt.textContent=byRow?`${names[sel]}: ${cm[sel][sel]} of 100 correct, ${tot} mistaken`:`Predicted ${names[sel]}: ${cm[sel][sel]} correct, ${tot} wrong`;
+if(!list.length){bl.textContent=byRow?"No errors for this class.":"Nothing else was predicted as this class.";return}
+const mx=list[0][1];list.forEach(([j,v])=>{const e=document.createElement("div");e.className="b";
+e.innerHTML=`<span>${names[j]}</span><i style="width:${v/mx*100}%"></i><span>${v}</span>`;
+e.onmouseenter=()=>{mark=j;e.classList.add("on");draw()};e.onmouseleave=()=>{mark=null;e.classList.remove("on");draw()};
+e.onclick=()=>{sel=j;mark=null;bars();draw()};bl.appendChild(e)})}
+function pick(ev){const b=cv.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;
+const r=Math.floor(y/CS),c=Math.floor((x-L)/CS);if(r<0||r>=N)return null;return[order[r],c>=0&&c<N?order[c]:null]}
+cv.addEventListener("click",e=>{const p=pick(e);if(!p)return;sel=byRow||p[1]===null?p[0]:p[1];bars();draw()});
+cv.addEventListener("mousemove",e=>{const p=pick(e),t=document.getElementById("tip");
+t.textContent=p&&p[1]!==null?`${names[p[0]]} predicted as ${names[p[1]]}: ${cm[p[0]][p[1]]} images`:""});
+cv.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();let r=sel===null?0:order.indexOf(sel)+(e.key==="ArrowDown"?1:-1);r=Math.max(0,Math.min(N-1,r));sel=order[r];bars();draw()}});
+const tog=(a,b,f)=>{[a,b].forEach(x=>x.setAttribute("aria-pressed",x===a));f()};
+o1.onclick=()=>tog(o1,o2,()=>{order=D.order.slice();draw()});
+o2.onclick=()=>tog(o2,o1,()=>{order=[...Array(N).keys()];draw()});
+d1.onclick=()=>tog(d1,d2,()=>{byRow=true;bars()});d2.onclick=()=>tog(d2,d1,()=>{byRow=false;bars()});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",draw);
+size();sel=names.indexOf("blue whale");bars();draw();
+</script></body></html>
