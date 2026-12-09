@@ -57,6 +57,6 @@ In Phase II, we looked at the images ourselves. Several wrong blue whale images 
 
 At first, we used AI to explore different possibilities. As the project progressed, we became more selective about the suggestions.
 
-Switching roles between the two phases also gave us a chance to compare working with and without AI.
+Switching roles between the two phases also gave us a chance to compare working with and without AI. We learned to always check what the AI had actually tested and to look at the results ourselves before using them.
 
 ## 5. When relevant, support your reflection with examples.
