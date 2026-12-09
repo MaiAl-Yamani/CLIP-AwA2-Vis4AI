@@ -6,7 +6,7 @@
 We investigated how well the pretrained CLIP model distinguishes visually similar animal species in the AwA2 dataset.
 In the phase 1, we treated CLIP as a black-box model by analyzing its predictions on the selected AwA2 images.   
 
-### Phase I:  
+### Phase I
 
 We tried to answer the following questions: 
 
@@ -18,7 +18,7 @@ RQ2: Are animals with more shared visual attributes more likely to be misclassif
 
 **Human-only:** Mai Elyamani (Data Visualization and Error Analysis) & Md Hassin Rahman Anoy (Dataset Preparation and CLIP Predictions)
 
-### Phase II:
+### Phase II
 
 RQ3: How can CLIP's learnt representations and image attribution help explain why certain animal species are confused while others are correctly recognized?
 
@@ -82,7 +82,7 @@ For example, blue whale and humpback whale have high cosine attribute similarity
 **Finding:** Shared annotated attributes are associated with classification confusion and predictive ambiguity, but attribute similarity alone does not fully explain CLIP's classification behavior. These results indicate association, not causation.
 
 
-## Phase II 
+## Phase II — Results and Findings
 
 ### RQ3: How can CLIP's learned representations and image attribution help explain why certain animal species are confused while others are correctly recognized?
 
