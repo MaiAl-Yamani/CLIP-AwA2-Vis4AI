@@ -56,6 +56,8 @@ The most frequent directional misclassifications were:
 
 Blue whale (28% accuracy) and ox (50% accuracy) were particularly challenging classes.
 
+Following the midpoint feedback, the human-only pair extended the analysis to predicted probabilities across all 50 classes. Even among the 28 correctly classified blue whale images, CLIP assigned an average probability of 30.71% to humpback whale, revealing ambiguity beyond top-1 classification errors.
+
 **Finding:** CLIP's errors are concentrated in specific animal classes, especially among visually or semantically related animals.
 
 ### RQ2: Are animals with more shared visual attributes more likely to be misclassified as each other?
@@ -71,11 +73,13 @@ Both pairs investigated the relationship between AwA2 attribute similarity and C
 | Permutation test | 2,000 permutations | 5,000 permutations |
 | Permutation p-value | ≈ 0.0005 | ≈ 0.0002 |
 
-Both analyses found a **statistically significant but weak positive association** between attribute similarity and classification confusion.
+Both pairs found a statistically significant but weak positive association between attribute similarity and hard classification confusion.
+
+Following the midpoint feedback, the human-only pair extended the analysis to soft confusion and compared cosine and Jaccard similarity across both the full 85 attributes and the 33 appearance-related attributes. Soft confusion showed consistently stronger correlations (ρ = 0.480–0.512) than hard confusion (ρ = 0.222–0.237), indicating that attribute similarity is more strongly associated with the probabilities assigned to alternative classes than with top-1 classification errors.
 
 For example, blue whale and humpback whale have high cosine attribute similarity (0.929), and 67% of blue whale images were misclassified as humpback whale.
 
-**Finding:** Shared annotated attributes are associated with more frequent confusion, but attribute similarity alone does not fully explain CLIP's classification errors. These results indicate association, not causation.
+**Finding:** Shared annotated attributes are associated with classification confusion and predictive ambiguity, but attribute similarity alone does not fully explain CLIP's classification behavior. These results indicate association, not causation.
 
 
 ## Phase II 
