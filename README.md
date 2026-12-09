@@ -7,12 +7,26 @@ We will investigate how well the pretrained CLIP model distinguishes visually si
 In the phase 1, we treated CLIP as a black-box model by analyzing its predictions on the selected AwA2 images.   
 
 Phase I:  
-We tried to answer the following questions:  
+
+We tried to answer the following questions: 
+
 RQ1: Which animal classes does CLIP confuse most frequently? We analyzed classification errors and confusion patterns across 5000 images subset. The selected image filenames are provided in awa2_subset_5000.csv.  
+
 RQ2: Are animals with more shared visual attributes more likely to be misclassified as each other? We focused on visually similar species and observed if shared visual attributes are associated with more frequent misclassifications.
 
 GenAI-assisted: Zolboo Chimedregzen RQ2 (ChatGPT) & Favour Dilichukwu Ozioma RQ1 (Claude)
+
 Human-only: Mai Elyamani (Data Visualization and Error Analysis) & Md Hassin Rahman Anoy (Dataset Preparation and CLIP Predictions)
+
+Phase II:
+
+RQ3: How can CLIP's learnt representations and image attribution help explain why certain animal species are confused while others are correctly recognized?
+
+We analyzed 600 images from three selected animal pairs and explored representations using PCA, UMAP, t-SNE, embedding maps and nearest-neighbor analysis. In addition to that, we expanded our RQ on how representations changed across transformer layers and image attribution techniques.
+
+GenAI-assisted: Mai Elyamani (PCA/UMAP and representation analysis) & Md Hassin Rahman Anoy (Image attribution using Occlusion and SmoothGrad)
+
+Human-only: Zolboo Chimedregzen (class representation similarity and activation analysis) & Favour Dilichukwu Ozioma (embedding Maps, nearest Neighbors)
 
 ## Phase I — Results and Findings
 
@@ -63,25 +77,8 @@ For example, blue whale and humpback whale have high cosine attribute similarity
 
 **Finding:** Shared annotated attributes are associated with more frequent confusion, but attribute similarity alone does not fully explain CLIP's classification errors. These results indicate association, not causation.
 
-## Human-only vs. GenAI-assisted Comparison
 
-**Were there insights found by the human-only pair that the AI-aided pair overlooked, or vice versa?**
 
-Both pairs found that animals sharing more attributes tend to be confused more often by CLIP, but the relationship is weak. The GenAI pair also found that some visually distinct animals had very high attribute similarity scores. Scores did no always match how similar animals look in real life.
-
-**How did their visualization choices differ?**
-
-The AI-aided pair used a clustered Jaccard similarity heatmap to group animals with similar attributes and focused on misclassification. The human pair used a regular heatmap and showed a wider range of misclassified images.
-
-**Did AI assistance change the breadth or depth of the investigation?**
-
-GenAI helped us explore different ways to compare animal attributes and classification errors. It also suggested additional analysis and helped to develop the visualizations.
-
-**Did it help the AI-aided pair move more quickly, or did verifying and correcting AI suggestions introduce additional work?**
-
-GenAI helped with planning and code implementing. However, some suggestions produced unexpected results or coding errors, so we spent additional time checking and correcting them. We cannot say exactly how much time it saved.
-
-**How did the two pairs differ in their confidence in their conclusions, and what evidence justified that confidence?**
-
-Although the GenAI-aided pair used only 33 appearance-related attributes, while the human-only pair used all 85 attributes, both reached a similar conclusion that attribute similarity has a weak positive relationship with classification errors.
-
+## AI Reflection Final
+please ignore OLD_ai_reflection_midpoint.md for the final submission.
+ai_reflection_final.md is the final version of the reflection for both phases.
