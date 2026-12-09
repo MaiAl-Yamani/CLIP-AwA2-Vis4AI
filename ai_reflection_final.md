@@ -4,13 +4,13 @@
 
 **a. Did AI suggest questions or directions that the human-only pair did not consider?**
 
-Yes. In Phase I, the AI-assisted pair investigated whether animals with more shared visual attributes were more likely to be confused. We used jaccard similarity and statistical tests, while the human-only pair 
+Yes. In Phase I, the AI-assisted pair investigated whether animals with more shared visual attributes were more likely to be confused. We used jaccard similarity and statistical tests, while the human-only pair compared both Jaccard and cosine similarity across different attribute subsets.
 
-In Phase II, 
+Yes. In Phase II, AI suggested using occlusion maps to see which image regions influenced CLIP’s preference between two labels. The human-only notebook focused on image embeddings and how class separation changed across transformer layers.
 
 **b. Did the human-only pair pursue interesting directions that the AI pair overlooked?**
 
-In Phase I, 
+Yes. In Phase I, the human-only pair extended the investigation beyond top-1 classification errors by analyzing soft confusion across all 50 classes, including correctly classified images. They also compared cosine and Jaccard similarity using both the full 85 attributes and the 33 appearance-related attributes. These analyses were not explored in the AI-assisted notebook.
 
 Yes, in Phase II, the human-only pair focused on how similarity between animal classes changed across CLIP's transformer layers.
 
@@ -19,6 +19,7 @@ Yes, in Phase II, the human-only pair focused on how similarity between animal c
 **a. Did AI facilitate the exploration of design alternatives, implementation, or refinement?**
 
 Yes. In Phase I, ChatGPT helped us with different visualizations. For example, we compared regular and clustered heatmaps and kept the clustered version because it made the patterns easier to see.
+In Phase II, Codex helped us implement and compare PCA and UMAP, including checking how many original nearest neighbors each projection preserved. Claude helped build an interactive explorer that linked the UMAP plot to occlusion and gradient maps, so we could inspect the same image in both analyses.
 
 **b. Were there inappropriate visualization suggestions or implementation issues introduced by AI?**
 
@@ -30,13 +31,15 @@ Some AI suggestions were more complicated than necessary. For example, ChatGPT s
 
 Both pairs found that CLIP made more mistakes for certain animal classes than others. For example, CLIP often classified blue whales as humpback whales, but rarely made the opposite mistake.
 
-In Phase I the human-only pair ...., while the AI-assisted pair investigated whether shared attributes were related to confusion.
+In Phase I the human-only pair examined how attribute similarity related to both top-1 errors and the probabilities assigned to alternative labels in its revised analysis, while the AI-assisted pair investigated whether shared attributes were related to confusion.
 
 In Phase II, both representation showed similar patterns of class separation. 
 
 **b. Did AI contribute to any misinterpretations?**
 
 One possible issue was the statistical interpretation in Phase I. ChatGPT initially suggested a standard Spearman significance test, but we noticed that the animal pairs were not independent. We then used a class-label permutation test instead.
+
+In Phase II, an AI-generated summary counted 43 whale images whose nearest neighbors favored the paired class while CLIP’s text scores favored the true class. Cross-checking the representation and attribution results showed that the correct count was 20. The summary had included tied neighbor votes, which the notebook already handled separately.
 
 ## 4. How did you collaborate with the AI?
 
