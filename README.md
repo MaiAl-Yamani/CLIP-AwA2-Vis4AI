@@ -108,12 +108,15 @@ The GenAI-assisted pair...
 
 ### Image Attribution Analysis
 
-The GenAI-assisted pair...
+The GenAI-assisted pair used two methods, occlusion and gradient × input, to see which parts of each image CLIP looks at. The two methods often showed different areas, so we based our results on occlusion.
+
+CLIP did not look more at the background when it was wrong. For the whale images, the maps looked the same for correct and wrong predictions. In the examples, several wrong blue whale images showed a tail, and the seals mistaken for walruses were elephant seals. For correct walruses, CLIP looked at the tusks and whiskers.
 
 
 ### Overall Finding
 
-Both pairs found that image representations matched some of the confusion patterns from Phase I. Blue whale and humpback whale had the highest confusion and the most similar average embeddings, while German shepherd and Siamese cat were easier to distinguish. Embedding similarity alone however does not explain every prediction. The attribution analysis also showed that ...
+Both pairs found that image representations matched some of the confusion patterns from Phase I. Blue whale and humpback whale had the highest confusion and the most similar average embeddings, while German shepherd and Siamese cat were easier to distinguish. Embedding similarity alone however does not explain every prediction. The attribution analysis also showed that CLIP does not make more mistakes because it looks at the background, and that for the whales the maps looked the same for correct and wrong predictions.
+
 Also tested only 600 images from six selected animal classes, so these results might not apply to other animals.
 
 
