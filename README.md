@@ -104,7 +104,9 @@ Important results:
 
 The layer-wise analysis by the human pair showed that german shepherd - siamese cat became less similar in the later transformer layers. Blue whale and humpback whale remained the same.
 
-The GenAI-assisted pair...
+The GenAI-assisted pair found similar patterns using PCA, UMAP, cosine similarity and nearest-neighbor analysis. Blue whale and humpback whale showed the greatest overlap, with 37.0% of their 10 nearest neighbors belonging to the paired class. German shepherd and Siamese cat showed strong separation, with 98.6% same-class neighbors, while seal and walrus showed intermediate overlap.
+
+However, local image similarity did not always agree with CLIP's text-based classification. For example, one blue whale image had ten blue whale neighbors but was still classified as humpback whale. UMAP also preserved local neighborhoods better than PCA, although both projections lost information from the original embedding space.
 
 ### Image Attribution Analysis
 
