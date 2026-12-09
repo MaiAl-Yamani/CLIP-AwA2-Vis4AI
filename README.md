@@ -6,7 +6,7 @@
 We will investigate how well the pretrained CLIP model distinguishes visually similar animal species using AwA2 dataset.
 In the phase 1, we treated CLIP as a black-box model by analyzing its predictions on the selected AwA2 images.   
 
-Phase I:  
+### Phase I:  
 
 We tried to answer the following questions: 
 
@@ -14,19 +14,19 @@ RQ1: Which animal classes does CLIP confuse most frequently? We analyzed classif
 
 RQ2: Are animals with more shared visual attributes more likely to be misclassified as each other? We focused on visually similar species and observed if shared visual attributes are associated with more frequent misclassifications.
 
-GenAI-assisted: Zolboo Chimedregzen RQ2 (ChatGPT) & Favour Dilichukwu Ozioma RQ1 (Claude)
+### GenAI-assisted: Zolboo Chimedregzen RQ2 (ChatGPT) & Favour Dilichukwu Ozioma RQ1 (Claude)
 
-Human-only: Mai Elyamani (Data Visualization and Error Analysis) & Md Hassin Rahman Anoy (Dataset Preparation and CLIP Predictions)
+### Human-only: Mai Elyamani (Data Visualization and Error Analysis) & Md Hassin Rahman Anoy (Dataset Preparation and CLIP Predictions)
 
-Phase II:
+### Phase II:
 
 RQ3: How can CLIP's learnt representations and image attribution help explain why certain animal species are confused while others are correctly recognized?
 
 We analyzed 600 images from three selected animal pairs and explored representations using PCA, UMAP, t-SNE, embedding maps and nearest-neighbor analysis. In addition to that, we expanded our RQ on how representations changed across transformer layers and image attribution techniques.
 
-GenAI-assisted: Mai Elyamani (PCA/UMAP and representation analysis) & Md Hassin Rahman Anoy (Image attribution using Occlusion and SmoothGrad)
+### GenAI-assisted: Mai Elyamani (PCA/UMAP and representation analysis) & Md Hassin Rahman Anoy (Image attribution using Occlusion and SmoothGrad)
 
-Human-only: Zolboo Chimedregzen (class representation similarity and activation analysis) & Favour Dilichukwu Ozioma (embedding Maps, nearest Neighbors)
+### Human-only: Zolboo Chimedregzen (class representation similarity and activation analysis) & Favour Dilichukwu Ozioma (embedding Maps, nearest Neighbors)
 
 ## Phase I — Results and Findings
 
