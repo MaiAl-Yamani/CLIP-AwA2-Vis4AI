@@ -1,5 +1,17 @@
 # AI Reflection
 
+Phase 1 
+
+GenAI-assisted: Zolboo Chimedregzen RQ2 (ChatGPT) & Favour Dilichukwu Ozioma RQ1 (Claude)
+
+Human-only: Mai Elyamani (Data Visualization and Error Analysis) & Md Hassin Rahman Anoy (Dataset Preparation and CLIP Predictions)
+
+Phase 2
+
+GenAI-assisted: Mai Elyamani (PCA/UMAP and representation analysis) & Md Hassin Rahman Anoy (Image attribution using Occlusion and SmoothGrad)
+
+Human-only: Zolboo Chimedregzen (class representation similarity and activation analysis) & Favour Dilichukwu Ozioma (embedding Maps, nearest Neighbors)
+
 ## 1. Did the two pairs formulate different questions or pursue different investigative directions?
 
 **a. Did AI suggest questions or directions that the human-only pair did not consider?**
