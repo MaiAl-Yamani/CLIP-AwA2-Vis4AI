@@ -51,6 +51,8 @@ AI was most helpful when planning the methods. It was useful when we wanted to i
 
 Human intervention was important when evaluating AI suggestions and deciding which methods to keep. For example again, we questioned the Spearman significance test, chose a class-label permutation test or rejected the interactive gallery.
 
+In Phase II, we looked at the images ourselves. Several wrong blue whale images showed a tail, and the seals mistaken for walruses were elephant seals.
+
 **c. How did your way of working with AI evolve throughout the process, and what are the best practices you discovered?**
 
 At first, we used AI to explore different possibilities. As the project progressed, we became more selective about the suggestions.
