@@ -78,6 +78,40 @@ For example, blue whale and humpback whale have high cosine attribute similarity
 **Finding:** Shared annotated attributes are associated with more frequent confusion, but attribute similarity alone does not fully explain CLIP's classification errors. These results indicate association, not causation.
 
 
+## Phase II 
+
+### RQ3: How can CLIP's learned representations and image attribution help explain why certain animal species are confused while others are correctly recognized?
+
+Both pairs worked with the same 600 images from 6 animal classes (100 images per class). We chose three animal pairs based on their attribute similarity and confusion rates from Phase I.
+
+The human-only pair used t-SNE embedding maps, nearest-neighbor, class-average similarity and layer-wise activation analysis. The GenAI-assisted pair used PCA, UMAP, cosine similarity and nearest-neighbor analysis.
+
+Important results:
+
+| Animal pair | Mutual confusion | CLIP similarity | Silhouette score |
+|---|---:|---:|---:|
+| Blue whale – Humpback whale | 36.0% | 0.993 | 0.031 |
+| German shepherd – Siamese cat | 0.0% | 0.855 | 0.305 |
+| Seal – Walrus | 5.5% | 0.954 | 0.144 |
+
+- **Blue whale and humpback whale:** Their average embeddings were the most similar (0.993) and their images were the least separated which matches high confusion between them.
+- **German shepherd and Siamese cat:** Their embeddings were the most separated of the three pairs and CLIP did not confuse them with each other in our selected images, even though they shared many of the selected  attributes.
+- **Seal and walrus:** Their embeddings were very similar (0.954), even though they shared fewer attributes.
+
+The human-only layer-wise analysis showed that German shepherd and Siamese cat became less similar in the later transformer layers. Blue whale and humpback whale remained highly similar.
+
+The GenAI-assisted pair...
+
+### Image Attribution Analysis
+
+The GenAI-assisted pair...
+
+
+### Overall Finding
+
+Both pairs found that image representations matched some of the confusion patterns from Phase I. Blue whale and humpback whale had the highest confusion and the most similar average embeddings, while German shepherd and Siamese cat were easier to distinguish. Embedding similarity alone however does not explain every prediction. The attribution analysis also showed that ...
+Also tested only 600 images from six selected animal classes, so these results might not apply to other animals.
+
 
 ## AI Reflection Final
 please ignore OLD_ai_reflection_midpoint.md for the final submission.
