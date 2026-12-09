@@ -3,6 +3,27 @@ Favour Dilichukwu Ozioma - RQ1
 
 Zolboo Chimedregzen K12349108 - RQ2
 
+## Human-only vs. GenAI-assisted Comparison - updated reflection
+
+**Were there insights found by the human-only pair that the AI-aided pair overlooked, or vice versa?**
+
+Both pairs found that animals sharing more attributes tend to be confused more often by CLIP, but the relationship is weak. The GenAI pair also found that some visually distinct animals had very high attribute similarity scores. Scores did no always match how similar animals look in real life.
+
+**How did their visualization choices differ?**
+
+The AI-aided pair used a clustered Jaccard similarity heatmap to group animals with similar attributes and focused on misclassification. The human pair used a regular heatmap and showed a wider range of misclassified images.
+
+**Did AI assistance change the breadth or depth of the investigation?**
+
+GenAI helped us explore different ways to compare animal attributes and classification errors. It also suggested additional analysis and helped to develop the visualizations.
+
+**Did it help the AI-aided pair move more quickly, or did verifying and correcting AI suggestions introduce additional work?**
+
+GenAI helped with planning and code implementing. However, some suggestions produced unexpected results or coding errors, so we spent additional time checking and correcting them. We cannot say exactly how much time it saved.
+
+**How did the two pairs differ in their confidence in their conclusions, and what evidence justified that confidence?**
+
+Although the GenAI-aided pair used only 33 appearance-related attributes, while the human-only pair used all 85 attributes, both reached a similar conclusion that attribute similarity has a weak positive relationship with classification errors.
 
 **RQ2:** Are animals with more shared visual attributes more likely to be misclassified as each other?
 
@@ -20,7 +41,7 @@ Compare different methods before landing on one - I compared suggested regular a
 
 Question the suggested statistical methods -  standard Spearman significance test did not take into consideration the dependence between animal pairs. Checking this helped me choose a more appropriate test (class label permutance) and avoid reaching misleading conclusions.
 
-**RQ1:** which animal classes get confused?
+**RQ1:** which animal classes get confused? - Old reflection
 
 ## 2. Method
 
