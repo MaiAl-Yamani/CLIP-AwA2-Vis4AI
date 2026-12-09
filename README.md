@@ -98,7 +98,7 @@ Important results:
 - **German shepherd and Siamese cat:** Their embeddings were the most separated of the three pairs and CLIP did not confuse them with each other in our selected images, even though they shared many of the selected  attributes.
 - **Seal and walrus:** Their embeddings were very similar (0.954), even though they shared fewer attributes.
 
-The human-only layer-wise analysis showed that German shepherd and Siamese cat became less similar in the later transformer layers. Blue whale and humpback whale remained highly similar.
+The layer-wise analysis by the human pair showed that german shepherd - siamese cat became less similar in the later transformer layers. Blue whale and humpback whale remained the same.
 
 The GenAI-assisted pair...
 
