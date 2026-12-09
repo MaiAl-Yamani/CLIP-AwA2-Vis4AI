@@ -1,0 +1,12 @@
+pair,case,occ_centre_share,agreement,occ_concentration,deletion_drop,random_drop,n
+Blue whale / humpback whale,agree: partner,0.433,-0.021,0.254,0.009,0.003,18
+Blue whale / humpback whale,agree: right,0.42,-0.003,0.275,0.01,0.005,80
+Blue whale / humpback whale,image mixed,0.393,-0.024,0.264,0.01,0.005,32
+Blue whale / humpback whale,"image partner, text right",0.406,-0.035,0.254,0.015,0.004,20
+Blue whale / humpback whale,"image right, text partner",0.458,-0.016,0.284,0.009,0.003,50
+German shepherd / siamese cat,agree: right,0.412,0.03,0.283,0.029,0.007,200
+Seal / walrus,agree: partner,0.409,-0.083,0.214,0.009,0.001,1
+Seal / walrus,agree: right,0.407,0.046,0.283,0.017,0.005,181
+Seal / walrus,image mixed,0.321,0.022,0.302,0.009,0.004,5
+Seal / walrus,"image partner, text right",0.43,0.059,0.292,0.019,0.006,3
+Seal / walrus,"image right, text partner",0.364,0.069,0.293,0.015,0.004,10

@@ -1,0 +1,34 @@
+{
+  "model": "ViT-B-16-quickgelu",
+  "pretrained": "openai",
+  "prompt": "a photo of a {}.",
+  "groups": {
+    "G1 high sim / high conf": [
+      "blue+whale",
+      "humpback+whale"
+    ],
+    "G2 high sim / low conf": [
+      "german+shepherd",
+      "siamese+cat"
+    ],
+    "G3 low sim / high conf": [
+      "seal",
+      "walrus"
+    ]
+  },
+  "n_images": 600,
+  "target": "sim(true) - sim(partner)",
+  "occlusion": {
+    "patch": 32,
+    "stride": 16,
+    "fill": "0 after CLIP normalisation"
+  },
+  "smoothgrad": {
+    "n": 8,
+    "std": 0.15
+  },
+  "grid": 14,
+  "centre_cells": "rows/cols 3..10 of 14",
+  "torch": "2.6.0",
+  "open_clip": "4.2.1"
+}
