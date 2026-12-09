@@ -24,7 +24,7 @@ RQ3: How can CLIP's learnt representations and image attribution help explain wh
 
 We analyzed 600 images from three selected animal pairs and explored representations using PCA, UMAP, t-SNE, embedding maps and nearest-neighbor analysis. In addition to that, we expanded our RQ on how representations changed across transformer layers and image attribution techniques.
 
-### GenAI-assisted: Mai Elyamani (PCA/UMAP and representation analysis) & Md Hassin Rahman Anoy (Image attribution using Occlusion and SmoothGrad)
+### GenAI-assisted: Mai Elyamani (PCA/UMAP and representation analysis) & Md Hassin Rahman Anoy (Image attribution using occlusion and gradient × input with SmoothGrad)
 
 ### Human-only: Zolboo Chimedregzen (class representation similarity and activation analysis) & Favour Dilichukwu Ozioma (embedding Maps, nearest Neighbors)
 
