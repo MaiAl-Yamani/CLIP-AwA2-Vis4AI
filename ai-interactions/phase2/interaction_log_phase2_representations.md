@@ -1,5 +1,9 @@
 # Phase II GenAI interaction record
 
+**Author:** Mai Elyamani  
+**Tool:** Codex (OpenAI)  
+**Scope:** Notebook `03_phase2_representations.ipynb`
+
 ## 1. Initial notebook implementation
 
 I asked Codex to implement RQ3 in a standalone notebook using all 600 images from the three specified pairs. I specified that the saved 50-class predictions would define correctness, including errors into classes outside each pair.
