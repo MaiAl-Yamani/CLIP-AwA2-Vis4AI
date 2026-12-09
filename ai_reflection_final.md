@@ -46,13 +46,11 @@ AI was most helpful when planning the methods. It was useful when we wanted to i
 
 **b. Where was human intervention particularly important, and why?**
 
-Human judgment was important when evaluating AI suggestions and deciding which methods to keep. For example again, we questioned the Spearman significance test, chose a class-label permutation test or rejected the interactive gallery.
+Human intervention was important when evaluating AI suggestions and deciding which methods to keep. For example again, we questioned the Spearman significance test, chose a class-label permutation test or rejected the interactive gallery.
 
 **c. How did your way of working with AI evolve throughout the process, and what are the best practices you discovered?**
 
-At first, we used AI to explore different possibilities. As the project progressed, we became more selective about its suggestions.
-
-We learned to compare alternative methods, check assumptions...
+At first, we used AI to explore different possibilities. As the project progressed, we became more selective about the suggestions.
 
 Switching roles between the two phases also gave us a chance to compare working with and without AI.
 
