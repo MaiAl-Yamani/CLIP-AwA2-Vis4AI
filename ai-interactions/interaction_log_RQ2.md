@@ -29,7 +29,7 @@ Zolboo Chimedregnzen - k12349108
 
 **Decision:** Accepted. We calculated Jaccard similarity for all unique pairs of animal classes.
 
-**Output:** 50x50 similarity matrix and table with 1,225 unique animal pairs. Similarity score between german shepherd and siamese cat was very high (0.825) despite the fact that they look very different.
+**Output:** 50x50 similarity matrix and table with 1,225 unique animal pairs. Similarity score between german shepherd and siamese cat was very high (0.8125) despite the fact that they look very different.
 
 ## 3. Similarity scores
 
@@ -39,7 +39,7 @@ Zolboo Chimedregnzen - k12349108
 
 **Decision:** Accepted. 
 
-**Output:** Both animals shared many general attributes, which contributed to the high score despite their different appearances (black', 'brown', 'gray', 'patches', 'furry' etc.). This shows that attribute similarity does not always match  similarity that is behold in our eyes.
+**Output:** Both animals shared many general attributes, which contributed to the high score despite their different appearances (black', 'brown', 'gray', 'patches', 'furry' etc.). This shows that attribute similarity does not always match perceived visual similarity.
 
 **Limitations:** Jaccard treats all attributes as equal, although some are more useful for distinguishing animals than some common features.
 
@@ -63,13 +63,13 @@ Zolboo Chimedregnzen - k12349108
 
 **Output:** A scatterplot comparing Jaccard similarity and confusion rates for 1,225 animal pairs. We could already see pairs with very high rates, such as ox-buffalo and ox–cow.
 
-## 6. Statistic testing
+## 6. Statistical testing
 
-**Prompt:** Calculate the Spearman correlation between attribute similarity and model confusion.
+**Prompt:** Calculate the Spearman correlation between attribute similarity and model confusion 
 
 **AI suggestion:** Use Spearman correlation and its p-value to evaluate the relationship between the two variables.
 
-**Decision:** Refined. A class-label permutation test with 5,000 permutations was used.
+**Decision:** Refined. A class-label one-sided class-label permutation test with 5,000 permutations was used.
 
 **Output:** Weak positive correlation (Spearman rho 0.265), permutation p-value 0.0002 and histogram of the permutation test. It does not prove that shared attributes solely cause misclassifications. 
 
